@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-canvas text-ink font-sans antialiased text-[15px]; }
+  :focus-visible { @apply outline-none ring-2 ring-info ring-offset-2; }
+  h1 { @apply text-[26px] sm:text-[30px] font-bold leading-tight; }
+  h2 { @apply text-[20px] sm:text-[22px] font-semibold; }
+  h3 { @apply text-[16px] sm:text-[18px] font-semibold; }
+}
+
+@layer components {
+  .input { @apply block w-full rounded-md border border-line bg-white px-3 py-2 text-[15px] text-ink placeholder:text-muted/70
+    min-h-[44px] sm:min-h-[40px] disabled:bg-canvas disabled:text-muted; }
+  .input-error { @apply border-danger; }
+  .label { @apply mb-1 block text-[13px] font-medium text-ink; }
+  .help { @apply mt-1 text-[12px] text-muted; }
+  .err { @apply mt-1 text-[12px] font-medium text-danger; }
+}
+
+/* leave room for the iOS home indicator when a sticky bar is shown */
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
